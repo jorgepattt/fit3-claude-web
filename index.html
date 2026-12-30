@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<!-- Only this page's own scripts may run, and data can only be sent to the Claude API. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://api.anthropic.com; base-uri 'none'; form-action 'none'">
+<title>Fit3 Claude</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f2f2f7; --card: #fff; --text: #111; --muted: #5f5f66; --line: #c7c7cc; --blue: #0066d6; --off: #8e8e93; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #000; --card: #1c1c1e; --text: #f2f2f7; --muted: #a1a1a8; --line: #48484a; } }
+  body { font: 17px/1.4 -apple-system, system-ui, sans-serif; margin: 0 auto; max-width: 560px; padding: 16px; background: var(--bg); color: var(--text); }
+  h1 { font-size: 26px; margin: 4px 0 12px; } h2 { font-size: 17px; margin: 0 0 6px; }
+  .card { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+  button, input, select, textarea { font: inherit; width: 100%; box-sizing: border-box; border-radius: 10px; margin: 6px 0; }
+  button { padding: 13px; border: 0; background: var(--blue); color: #fff; font-weight: 600; }
+  button.second { background: transparent; color: var(--blue); border: 1px solid var(--blue); }
+  button:disabled { background: var(--off); color: #fff; border-color: transparent; }
+  input, select, textarea { padding: 11px; border: 1px solid var(--line); background: var(--card); color: var(--text); }
+  label.check { display: flex; gap: 10px; align-items: center; margin: 8px 0; } label.check input { width: 22px; height: 22px; margin: 0; }
+  #status { font-weight: 600; } .muted { color: var(--muted); font-size: 14px; margin: 6px 0; } #answer { white-space: pre-wrap; }
+  #log { font: 11px ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-all; max-height: 40vh; overflow: auto; }
+</style>
+</head>
+<body>
+<h1>Fit3 Claude</h1>
+<div class="card">
+  <div id="status" role="status">Sin conectar</div>
+  <p class="muted" id="info">Deja esta página abierta y la pantalla encendida mientras la uses.</p>
+  <button id="connect">Conectar la pulsera</button>
+  <button id="menu" class="second" disabled>Abrir el menú en la pulsera</button>
+</div>
+<div class="card">
+  <h2>Preguntar desde el iPhone</h2>
+  <textarea id="question" rows="2" placeholder="Escribe o dicta tu pregunta"></textarea>
+  <button id="ask" disabled>Preguntar</button>
+  <div id="answer" role="status"></div>
+</div>
+<div class="card">
+  <h2>Clave de la API de Claude</h2>
+  <input id="key" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Pega aquí tu clave" aria-label="Clave de la API de Claude">
+  <label class="check"><input id="remember" type="checkbox"> Recordarla en este navegador</label>
+  <button id="saveKey">Usar esta clave</button>
+  <button id="forgetKey" class="second">Borrar la clave</button>
+  <p class="muted" id="keyInfo"></p>
+  <label for="model">Modelo</label>
+  <select id="model"></select>
+  <p class="muted">Cada pregunta gasta saldo de tu cuenta de la API. Usa una clave solo para esto y con un límite de gasto bajo.</p>
+</div>
+<div class="card">
+  <h2>Preguntas rápidas</h2>
+  <textarea id="prompts" rows="7" aria-label="Preguntas rápidas, una por línea"></textarea>
+  <button id="savePrompts" class="second">Guardar y enviar a la pulsera</button>
+  <p class="muted">Una por línea, máximo 17. Sustituyen las respuestas guardadas en la pulsera. «Más», «Nueva charla» y «Dado» se añaden solas.</p>
+</div>
+<details class="card">
+  <summary>Registro técnico</summary>
+  <p class="muted">No incluye la clave, tus preguntas ni las respuestas.</p>
+  <button id="copy" class="second">Copiar registro</button>
+  <div id="log"></div>
+</details>
+<p class="muted">Software libre GPL-3.0, basado en Fit3 Bridge y Fit3-App. No es un producto de Samsung ni de Anthropic.</p>
+<script type="module" src="claude-app.js"></script>
+</body>
+</html>
